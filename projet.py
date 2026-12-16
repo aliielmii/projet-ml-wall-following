@@ -33,3 +33,31 @@ y_pred = model.predict(X_test)
 print("\nAccuracy :", accuracy_score(y_test, y_pred))
 print("\nRapport :\n", classification_report(y_test, y_pred))
 print("Matrice de confusion :\n", confusion_matrix(y_test, y_pred))
+
+# ===== Comparer plusieurs modèles =====
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+models = {
+    "Logistic Regression": LogisticRegression(max_iter=1000),
+    "KNN": KNeighborsClassifier(),
+    "Decision Tree": DecisionTreeClassifier(random_state=42),
+    "Random Forest": RandomForestClassifier(random_state=42),
+}
+
+results = []
+for name, m in models.items():
+    m.fit(X_train, y_train)
+    pred = m.predict(X_test)
+    results.append({
+        "Modele": name,
+        "Accuracy": accuracy_score(y_test, pred),
+        "Precision": precision_score(y_test, pred),
+        "Recall": recall_score(y_test, pred),
+        "F1": f1_score(y_test, pred),
+    })
+
+print("\n===== Comparaison des modeles =====")
+print(pd.DataFrame(results).round(3).to_string(index=False))
