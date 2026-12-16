@@ -61,3 +61,28 @@ for name, m in models.items():
 
 print("\n===== Comparaison des modeles =====")
 print(pd.DataFrame(results).round(3).to_string(index=False))
+
+# ===== Graphiques =====
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Graphique 1 : distribution des classes
+plt.figure(figsize=(6, 4))
+sns.countplot(x=y)
+plt.title("Distribution des classes")
+plt.xlabel("Classe")
+plt.ylabel("Nombre de lignes")
+plt.savefig("distribution_classes.png")
+plt.show()
+
+# Graphique 2 : matrice de confusion du Decision Tree
+best = models["Decision Tree"]
+y_pred_best = best.predict(X_test)
+
+plt.figure(figsize=(5, 4))
+sns.heatmap(confusion_matrix(y_test, y_pred_best), annot=True, fmt="d", cmap="Blues")
+plt.title("Matrice de confusion - Decision Tree")
+plt.xlabel("Prédit")
+plt.ylabel("Réel")
+plt.savefig("matrice_confusion.png")
+plt.show()
