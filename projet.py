@@ -18,7 +18,7 @@ plt.title("Distribution des classes")
 plt.xlabel("Classe")
 plt.ylabel("Nombre d'exemples")
 plt.tight_layout()
-plt.savefig("distribution_classes_4.png")
+plt.savefig("distribution.png")
 plt.close()
 
 # 2. Separer les donnees : 80 % entrainement, 20 % test
@@ -45,5 +45,5 @@ for ax, (nom, modele) in zip(axes, modeles.items()):
     ax.set_title(f"{nom} ({acc:.1%})")
 
 plt.tight_layout()
-plt.savefig("matrice_confusion_4.png")
+plt.savefig("matrice_confusion.png")
 plt.close()
