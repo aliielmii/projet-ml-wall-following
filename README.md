@@ -29,7 +29,7 @@ Copies en double supprimées : `train0.csv`, `wall_following_0/train.csv`, `wall
 - Exploration : statistiques, histogrammes, corrélations, profils par classe
 - Prétraitement : split stratifié 80/20 et normalisation
 - Classification : régression logistique, KNN, arbre de décision, Random Forest, SVM, XGBoost, ANN
-- Régression : régression linéaire et Random Forest
+- Régression : régression linéaire, Ridge, Lasso, KNN, arbre de décision, Random Forest, SVR, XGBoost
 - Non supervisé : K-Means, DBSCAN, PCA
 - Réglage : GridSearchCV
 
