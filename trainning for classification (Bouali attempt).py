@@ -12,11 +12,11 @@ import numpy as np
 
 df=pd.read_csv("train_1.csv")
 df.shape
-df.head 
+print(df.head())
 
 df.info()   
 
-df.isnull()
+print(df.isnull().sum().sum())   #total des valeurs manquantes
 
 print(df.duplicated().sum())
 
@@ -39,7 +39,8 @@ from sklearn.model_selection import train_test_split
 X_train, X_test, Y_train, Y_test = train_test_split(
     X, Y,
     test_size=0.2,
-    stratify=Y
+    stratify=Y,
+    random_state=42      #meme split a chaque execution
 )
 
 #standardization for ml 
